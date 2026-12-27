@@ -1,0 +1,61 @@
+---
+import {
+  asset,
+  labels,
+  type Locale,
+  type Project
+} from '../site';
+
+interface Props {
+  project: Project;
+  lang: Locale;
+}
+
+const { project, lang } = Astro.props;
+const t = labels(lang);
+
+const demo = project.demo;
+---
+
+{
+  demo ? (
+    <a
+      class="project-media project-preview"
+      href={demo.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t('Visitar proyecto', 'Visit project')}
+    >
+      <div class="preview-bar">
+        <span class="preview-dots"></span>
+
+        <span class="preview-address">
+          {demo.url.replace(/^https?:\/\//, '')}
+        </span>
+
+        <span class="preview-external" aria-hidden="true">
+          ↗
+        </span>
+      </div>
+
+      <img
+        src={asset(demo.thumbnail)}
+        alt={`Preview ${project.title[lang]}`}
+        loading="lazy"
+        decoding="async"
+        width="1517"
+        height="991"
+      />
+    </a>
+  ) : (
+    <img
+      class="project-media"
+      src={asset(project.cover)}
+      alt={project.alt[lang]}
+      loading="lazy"
+      decoding="async"
+      width="762"
+      height="508"
+    />
+  )
+}

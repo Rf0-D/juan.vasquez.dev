@@ -1,44 +1,88 @@
 ---
-import { projects } from '../data/perfil';
-import { asset, labels, sections, type Locale } from '../site';
-import Heading from './Heading.astro';
-import Technologies from './Technologies.astro';
-import CaseStudy from './CaseStudy.astro';
-import Icon from './Icon.astro';
+import { projects } from "../data/perfil";
+import { asset, labels, sections, type Locale } from "../site";
+import Heading from "./Heading.astro";
+import Technologies from "./Technologies.astro";
+import CaseStudy from "./CaseStudy.astro";
+import Icon from "./Icon.astro";
+import ProjectThumbnail from "./ProjectThumbnail.astro";
 
-interface Props { lang: Locale }
+interface Props {
+  lang: Locale;
+}
 const { lang } = Astro.props;
 const t = labels(lang);
 ---
+
 <section id="proyecto" class="wrap block">
   <div class="section-head">
     <Heading>{sections[2][lang]}</Heading>
-    <div class="filters project-filter" role="group" aria-label={t('Filtrar proyectos','Filter projects')}>
-      <button type="button" data-group="all" aria-pressed="true" aria-controls="portfolio">{t('Todos','All')}</button>
-      <button type="button" data-group="company" aria-pressed="false" aria-controls="portfolio">SafetyCo</button>
-      <button type="button" data-group="personal" aria-pressed="false" aria-controls="portfolio">{t('Personales','Personal')}</button>
+    <div
+      class="filters project-filter"
+      role="group"
+      aria-label={t("Filtrar proyectos", "Filter projects")}
+    >
+      <button
+        type="button"
+        data-group="all"
+        aria-pressed="true"
+        aria-controls="portfolio"
+      >
+        {t("Todos", "All")}
+      </button>
+      <button
+        type="button"
+        data-group="company"
+        aria-pressed="false"
+        aria-controls="portfolio"
+      >
+        SafetyCo
+      </button>
+      <button
+        type="button"
+        data-group="personal"
+        aria-pressed="false"
+        aria-controls="portfolio"
+      >
+        {t("Personales", "Personal")}
+      </button>
     </div>
   </div>
   <div id="portfolio">
-    {projects.map(project => (
-      <article class="project-grid" id={project.id} data-group={project.group} aria-labelledby={'title-'+project.id}>
-        <img loading="lazy" decoding="async" src={asset(project.cover)} width="762" height="508" alt={project.alt[lang]} />
+    {projects.map((project) => (
+      <article
+        class="project-grid"
+        id={project.id}
+        data-group={project.group}
+        aria-labelledby={"title-" + project.id}
+      >
+        <ProjectThumbnail project={project} lang={lang} />
         <div class="project-text">
           <p class="project-kind">
-            {project.group === 'company' ? 'SafetyCo' : t('Proyecto personal','Personal project')}
+            {project.group === "company"
+              ? "SafetyCo"
+              : t("Proyecto personal", "Personal project")}
             <span aria-hidden="true">/</span>
             {project.topic[lang]}
           </p>
-          <h3 id={'title-'+project.id}>{project.title[lang]}</h3>
+          <h3 id={"title-" + project.id}>{project.title[lang]}</h3>
           <p>{project.intro[lang]}</p>
           <Technologies project={project} lang={lang} />
-          <button type="button" class="btn read-case" aria-controls={'case-'+project.id}
-                  aria-describedby={'title-'+project.id} aria-haspopup="dialog">
-            <Icon name="book" />{t('Leer caso','Read case study')}
+          <button
+            type="button"
+            class="btn read-case"
+            aria-controls={"case-" + project.id}
+            aria-describedby={"title-" + project.id}
+            aria-haspopup="dialog"
+          >
+            <Icon name="book" />
+            {t("Leer caso", "Read case study")}
           </button>
         </div>
       </article>
     ))}
   </div>
-  {projects.map(project => <CaseStudy project={project} lang={lang} />)}
+  {projects.map((project) => (
+    <CaseStudy project={project} lang={lang} />
+  ))}
 </section>
