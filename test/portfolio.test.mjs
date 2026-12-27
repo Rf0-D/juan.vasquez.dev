@@ -49,8 +49,11 @@ for (const [lang, file, label] of [
     assert.equal($('html').attr('lang'), lang);
     assert.equal($('h1').length, 1);
     assert.equal(textOf($('h1')), profile.name);
-    assert.equal(textOf($('.bio')), profile.bio[lang]);
+    const bio = $('.bio').clone();
 
+    bio.find('.company-tooltip').remove();
+
+    assert.equal(textOf(bio), profile.bio[lang]);
     for (const item of [...work, ...education, ...skills]) {
       assert.ok(
         $('body').text().includes(item.title[lang])

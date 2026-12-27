@@ -51,10 +51,17 @@ for (const [lang, route] of Object.entries(paths)) {
     for (const el of $('[href],[src]')) {
       const ref = $(el).attr('href') ?? $(el).attr('src');
 
+      // Enlaces previamente permitidos.
       if (/^(?:#|mailto:|https:\/\/www.linkedin.com\/)/.test(ref)) {
         continue;
       }
 
+      // Enlace externo de SafetyCo.
+      if ($(el).is('a[href]') && ref === 'https://safetyco.cl/') {
+        continue;
+      }
+
+      // Enlaces externos de proyectos.
       if ($(el).is('a.project-preview')) {
         const validDemo = projects.some(
           project => project.demo?.url === ref
@@ -65,6 +72,7 @@ for (const [lang, route] of Object.entries(paths)) {
         continue;
       }
 
+      // Validación de recursos internos.
       checkPath(ref, origin);
     }
 
