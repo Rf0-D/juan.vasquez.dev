@@ -1,0 +1,13 @@
+{
+  "name": "cold-dev-portfolio",
+  "private": true,
+  "version": "4.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/preview.mjs",
+    "build": "node src/build.mjs",
+    "test": "node --test",
+    "check": "npm run build && npm test"
+  },
+  "engines": { "node": ">=18" }
+}

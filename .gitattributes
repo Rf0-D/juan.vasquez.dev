@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.pdf binary
+*.woff binary
+*.webp binary
+*.png binary
+*.jpg binary
+
+# Conserva los textos originales de las licencias de las fuentes.
+docs/assets/fonts/*-OFL.txt -text -whitespace
