@@ -2,9 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
-import {work} from '../src/perfil.mjs';
+import {work} from '../src/data/perfil.ts';
 
-const source = readFileSync(new URL('../docs/timeline.js',import.meta.url),'utf8');
+const source = readFileSync(new URL('../src/scripts/timeline.js',import.meta.url),'utf8');
 
 // Reproduce los eventos de scroll y las medidas que recibe el controlador.
 function setup({reduced = true, hidden = false} = {}) {
@@ -87,12 +87,12 @@ test('La pestaña de formación detiene la apertura de los cargos ocultos',()=>{
   env.scroll(0);
   assert.equal(env.opened(),1);
 });
-for (const file of ['index.html','en.html']) {
+for (const file of ['index.html','en/index.html']) {
   test(file+' · avatar, icono del encabezado y controlador de experiencia',()=>{
-    const html=readFileSync(new URL('../docs/'+file,import.meta.url),'utf8');
+    const html=readFileSync(new URL('../dist/'+file,import.meta.url),'utf8');
     assert.match(html,/<header[^>]*>[\s\S]*?<img[^>]+magic-code\.webp[^>]*>[\s\S]*?<\/header>/);
     assert.match(html,/class="hero-art">\s*<img[^>]+avatar\.webp/);
-    assert.match(html,/src="\.\/timeline\.js"/);
+    assert.ok(html.includes('<script type="module" src="/juan.vasquez.dev/_astro/'));
     assert.doesNotMatch(html,/dragon\.svg|valparaiso\.webp/);
   });
 }

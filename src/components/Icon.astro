@@ -1,3 +1,4 @@
+---
 const paths = {
   pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>',
   mail: '<rect x="2.5" y="4.5" width="19" height="15" rx="2.4"/><path d="m3.5 6 8.5 6.4L20.5 6"/>',
@@ -16,4 +17,9 @@ const paths = {
   users:'<circle cx="8.5" cy="7" r="4"/><path d="M1.5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-18a4 4 0 0 1 0 8m3 3.5a5 5 0 0 1 4 4.8V21"/>',
   book:'<path d="M12 6q-4-3.5-10-2v15q6-1.5 10 2 4-3.5 10-2V4q-6-1.5-10 2Zm0 0v15"/>'
 };
-export const icon = key => `<svg class="ico ico-${key}" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${paths[key]}</svg>`;
+interface Props { name: keyof typeof paths }
+const { name } = Astro.props;
+---
+<svg class={`ico ico-${name}`} aria-hidden="true" width="20" height="20"
+     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+     stroke-linejoin="round" viewBox="0 0 24 24" set:html={paths[name]} />

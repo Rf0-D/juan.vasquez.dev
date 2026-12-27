@@ -1,0 +1,50 @@
+---
+import { work, education } from '../data/perfil';
+import { labels, sections, type Locale } from '../site';
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = labels(lang);
+---
+<section id="trayectoria" class="wrap block">
+  <div class="section-head">
+    <Heading>{sections[1][lang]}</Heading>
+    <div class="filters" role="group" aria-label={t('Filtrar trayectoria','Filter career')}>
+      <button type="button" aria-pressed="true" aria-controls="jobs"><Icon name="work" />{t('Experiencia','Experience')}</button>
+      <button type="button" aria-pressed="false" aria-controls="study"><Icon name="study" />{t('Formación','Education')}</button>
+    </div>
+  </div>
+  <ol class="timeline" id="jobs" aria-label={t('Experiencia profesional','Professional experience')}>
+    {work.map(job => (
+      <li>
+        <div class="when">{job.period[lang]}</div>
+        <div class="entry">
+          <details>
+            <summary>
+              <span class="entry-heading">
+                <span class="entry-name">{job.title[lang]}</span>
+                <span class="org">{job.org}{job.mode && <span class="mode">{' · ' + job.mode[lang]}</span>}</span>
+              </span>
+              <span class="entry-intro">{job.intro[lang]}</span>
+              <span class="expand"><Icon name="plus" /></span>
+            </summary>
+            <ul class="entry-detail">{job.details.map(line => <li>{line[lang]}</li>)}</ul>
+          </details>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <ol class="timeline" id="study" aria-label={t('Formación','Education')}>
+    {education.map(item => (
+      <li>
+        <div class="when">{item.period[lang]}</div>
+        <div class="entry">
+          <h3 class="entry-name">{item.title[lang]}</h3>
+          <p class="org">{item.org}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

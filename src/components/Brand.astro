@@ -1,0 +1,9 @@
+---
+import { asset, sections, type Locale } from '../site';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+---
+<a class="brand" href="#inicio" aria-label={`Cold.dev · ${sections[0][lang]}`}>
+  <img width="56" height="56" src={asset('magic-code.webp')} alt="" />
+  <span>Cold<span>.dev</span></span>
+</a>

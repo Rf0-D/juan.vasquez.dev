@@ -12,8 +12,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
 base = Path(__file__).resolve().parent.parent
-assets = base / 'docs' / 'assets'
-js = "import * as profile from './src/perfil.mjs'; process.stdout.write(JSON.stringify(profile));"
+assets = base / 'public' / 'assets'
+js = "import * as profile from './src/data/perfil.ts'; process.stdout.write(JSON.stringify(profile));"
 data = json.loads(subprocess.check_output(['node','--input-type=module','-e',js], cwd=base))
 person = data['profile']
 for key, name in [('Body','DMSans_400Regular'),('Bold','DMSans_700Bold'),('Display','SpaceGrotesk_700Bold')]:

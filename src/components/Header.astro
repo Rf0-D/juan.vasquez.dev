@@ -1,0 +1,28 @@
+---
+import { labels, page, sections, type Locale } from '../site';
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const swap = lang === 'es' ? 'en' : 'es';
+const t = labels(lang);
+---
+<header class="mast">
+  <div class="wrap navline">
+    <Brand lang={lang} />
+    <nav id="nav" aria-label={t('Principal','Main')}>
+      {sections.map((s,i) => <a href={'#' + s.id} aria-current={i===0 ? 'location' : undefined}>{s[lang]}</a>)}
+    </nav>
+    <div class="navtools">
+      <a class="lang" href={page(swap)} hreflang={swap} lang={swap} aria-label={t('Switch to English','Cambiar a español')}>
+        <Icon name="globe" />
+        <span class:list={{on:lang==='es'}} lang="es">ES</span>
+        <span aria-hidden="true">/</span>
+        <span class:list={{on:lang==='en'}} lang="en">EN</span>
+      </a>
+      <button id="menu" aria-label={t('Menú','Menu')} aria-controls="nav" aria-expanded="false">
+        <Icon name="menu" /><Icon name="close" />
+      </button>
+    </div>
+  </div>
+</header>

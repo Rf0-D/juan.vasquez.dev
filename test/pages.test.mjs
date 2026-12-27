@@ -1,28 +1,45 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
+import {load} from 'cheerio/slim';
 
-const dir = new URL('../docs/',import.meta.url);
-test('GitHub Pages · carpeta lista para publicar',()=>{
-  for (const name of ['.nojekyll','index.html','en.html','assets/Juan-Vasquez-ES.pdf','assets/Juan-Vasquez-EN.pdf']) {
-    assert.ok(existsSync(new URL(name,dir)),name);
-  }
-});
-for (const base of ['/', '/juan.vasquez.dev/']) {
-  test('GitHub Pages · recursos relativos desde '+base,()=>{
-    const site = new URL(base,'https://rf0-d.github.io');
-    const sources = ['index.html','en.html','style.css'];
-    for(const filename of sources) {
-      const source = readFileSync(new URL(filename,dir),'utf8');
-      const resources = [...source.matchAll(/(?:href="|src="|url\(["']?)([^"'\)]+)/g)].map(m=>m[1]);
-      assert.ok(resources.length>0);
-      for(const ref of resources) {
-        if (/^(?:#|https:\/\/|mailto:)/.test(ref)) continue;
-        const url = new URL(ref,new URL(filename,site));
-        assert.ok(url.href.startsWith(site.href),filename+' → '+ref);
-        const relativePath = url.pathname.slice(site.pathname.length);
-        assert.ok(existsSync(new URL(relativePath,dir)),relativePath);
-      }
+const dir = new URL('../dist/',import.meta.url);
+const site = new URL('https://rf0-d.github.io/juan.vasquez.dev/');
+const paths = {es:'',en:'en/'};
+
+function checkPath(ref,source) {
+  const url = new URL(ref,source);
+  assert.ok(url.href.startsWith(site.href),url.href);
+  const relative = url.pathname.slice(site.pathname.length);
+  const file = new URL(relative + (url.pathname.endsWith('/')?'index.html':''),dir);
+  assert.ok(existsSync(file),file.href);
+}
+
+for (const [lang,route] of Object.entries(paths)) {
+  const html = readFileSync(new URL(route+'index.html',dir),'utf8');
+  const $ = load(html);
+  const origin = new URL(route,site);
+  test(lang+' · Pages sirve enlaces, scripts, imágenes y CV bajo la ruta del repositorio',()=>{
+    assert.equal($('link[rel="canonical"]').attr('href'),origin.href);
+    for(const el of $('[href],[src]')) {
+      const ref=$(el).attr('href') ?? $(el).attr('src');
+      if (/^(?:#|mailto:|https:\/\/www.linkedin.com\/)/.test(ref)) continue;
+      checkPath(ref,origin);
     }
+    assert.equal($('script[type="module"][src]').length,1);
+    assert.equal($('a[download]').length,2);
+  });
+  test(lang+' · el selector cambia al otro idioma sin salir del sitio',()=>{
+    const other = lang==='es'?'en':'es';
+    const expected=new URL(paths[other],site);
+    assert.equal($('a.lang').attr('href'),expected.pathname);
+    assert.equal($('a.lang').attr('hreflang'),other);
+    assert.equal($('link[hreflang="'+other+'"]').attr('href'),expected.href);
   });
 }
+test('Fuentes y fondo de la hoja de estilos',()=>{
+  const css=readFileSync(new URL('style.css',dir),'utf8');
+  const refs=[...css.matchAll(/url\(([^)]+)\)/g)];
+  assert.ok(refs.length>=5);
+  for(const [,ref] of refs)checkPath(ref,new URL('style.css',site));
+});

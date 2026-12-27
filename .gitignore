@@ -10,3 +10,10 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Astro
+.astro/
+dist/
+
+# AGENTS
+AGENTE.md

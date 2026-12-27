@@ -1,83 +1,89 @@
-# Juan Vásquez · Cold.dev
+# Cold.dev · Juan Vásquez
 
-Portafolio bilingüe con trayectoria profesional, seis casos de estudio y CV en español e inglés. Preparado para [GitHub Pages](https://rf0-d.github.io/juan.vasquez.dev/).
+Portafolio bilingüe construido con Astro y TypeScript. El sitio se genera como HTML estático para [GitHub Pages](https://rf0-d.github.io/juan.vasquez.dev/). Los controles de navegación, trayectoria, filtros y casos de estudio se ejecutan en el navegador.
 
-## Ver el portafolio
+## Desarrollo local
 
-Para una revisión rápida, abre `docs/index.html` en el navegador. Para trabajar con Codex, abre la carpeta donde están `package.json` y `AGENTS.md`. Usa Node.js 18 o posterior y ejecuta lo siguiente.
+Usa Node.js 24 y npm. Abre una terminal en la carpeta que contiene `package.json`.
 
 ```sh
+npm ci
 npm run dev
 ```
 
-Abre [la vista previa local](http://127.0.0.1:4173/juan.vasquez.dev/). Al recargar la página se regeneran los dos HTML. Para detener el servidor pulsa Ctrl+C. El sitio funciona con módulos nativos de Node y recursos locales.
+- [Español](http://localhost:4321/juan.vasquez.dev/)
+- [English](http://localhost:4321/juan.vasquez.dev/en/)
 
-## Primera publicación
+Astro actualiza la vista mientras editas. Detén el servidor con Ctrl+C. Si el puerto está ocupado, usa la dirección que indique la terminal.
 
-El ZIP de entrega incluye un repositorio Git nuevo en `main` con `origin` apuntando a [Rf0-D/juan.vasquez.dev](https://github.com/Rf0-D/juan.vasquez.dev). Extrae la carpeta completa en un directorio propio. Conserva la carpeta oculta `.git`.
+### Validar la versión de producción
 
-Abre una terminal en la carpeta extraída y revisa los datos que quedarán visibles en Internet. El sitio muestra el correo profesional y ofrece los CV de ambos idiomas. Con un repositorio público, también se podrán consultar los archivos fuente.
+```sh
+npm run check
+npm run preview
+```
+
+`npm run check` revisa los tipos, genera `dist/` y ejecuta las pruebas. `npm run preview` sirve esa compilación. Para ejecutar solo las pruebas, usa `npm test` después de compilar.
+
+## Primera publicación en GitHub Pages
+
+1. En [Settings → Pages](https://github.com/Rf0-D/juan.vasquez.dev/settings/pages), selecciona **GitHub Actions** en **Build and deployment → Source**. Si ya habías elegido una rama y `/docs`, cambia ese ajuste. El flujo está incluido en `.github/workflows/deploy.yml`.
+2. Revisa en la vista local el correo profesional, los datos de los dos CV y las fichas de los proyectos. Esos contenidos estarán visibles en Internet.
+3. Si descargaste el ZIP de Astro para el repositorio vacío, extrae toda la carpeta, incluido `.git`. Ejecuta los comandos desde la raíz del proyecto. `git remote -v` debe mostrar `https://github.com/Rf0-D/juan.vasquez.dev.git` y `git branch --show-current` debe mostrar `main`.
 
 ```sh
 git remote -v
+git branch --show-current
 git status
 npm run check
-```
-
-Si el remoto coincide y las pruebas pasan, crea el primer commit con tu identidad de Git. Los archivos de `docs/` ya vienen generados. Si solo necesitas publicar la primera versión, puedes hacerlo con Git sin instalar Node.
-
-```sh
 git add .
-git commit -m "feat: publicar portafolio bilingüe de Juan Vásquez"
+git diff --cached --stat
+git commit -m "feat: publicar portafolio con Astro y GitHub Pages"
 git push -u origin main
 ```
 
-Luego abre [Settings → Pages](https://github.com/Rf0-D/juan.vasquez.dev/settings/pages). En **Build and deployment**, selecciona **Deploy from a branch**. Elige la rama **main** y la carpeta **/docs**. Pulsa **Save**. La dirección prevista es [rf0-d.github.io/juan.vasquez.dev/](https://rf0-d.github.io/juan.vasquez.dev/).
+4. Revisa [Actions](https://github.com/Rf0-D/juan.vasquez.dev/actions/workflows/deploy.yml). Cuando terminen `build` y `deploy`, abre [el portafolio](https://rf0-d.github.io/juan.vasquez.dev/). Si el primer push ocurrió antes de activar Pages, elige **Run workflow** en `main` para repetirlo.
 
-Puedes seguir el despliegue desde [Actions](https://github.com/Rf0-D/juan.vasquez.dev/actions). Al terminar, comprueba el enlace **Visit site** en la configuración de Pages.
+### Si ya tienes un clon con historial
 
-### Si al extraer el ZIP falta la carpeta .git
+Conserva la carpeta `.git` de tu clon. Trabaja sobre una rama nueva. Copia los archivos de Astro, incluidos `.github/`, `.nvmrc` y los archivos de configuración, sin trasladar el `.git` del ZIP. Si vienes de la versión anterior, comprueba los cambios locales de `docs/`, `src/build.mjs`, `src/preview.mjs`, `src/icons.mjs` y `src/perfil.mjs` antes de retirar esos archivos. Las rutas que los sustituyen se indican más abajo. Revisa el resultado antes de integrar la rama.
 
-Solo si `git status` indica que la carpeta extraída no es un repositorio y estás fuera de otro repositorio, ejecuta estos dos comandos antes del primer commit.
+Si el ZIP perdió la carpeta oculta `.git` y lo extrajiste en una carpeta independiente, inicializa el proyecto con `git init -b main` y añade el remoto con `git remote add origin https://github.com/Rf0-D/juan.vasquez.dev.git`. Si Git rechaza el push porque el remoto ya tiene trabajo, clona ese historial y aplica la migración sobre el clon.
 
-```sh
-git init -b main
-git remote add origin https://github.com/Rf0-D/juan.vasquez.dev.git
-```
+## Publicaciones posteriores
 
-Si el remoto ya tiene commits, clónalo en otra carpeta y copia los archivos del proyecto conservando el `.git` del clon. Revisa las diferencias antes de confirmar. Evita sobrescribir el historial remoto.
+- En una pull request hacia `main` se comprueban los tipos, se compila el sitio y se ejecutan las pruebas.
+- Un push a `main` o la ejecución manual en `main` publica el contenido de `dist/` cuando pasan las comprobaciones.
+- GitHub obtiene la versión de Node de `.nvmrc` y las dependencias de `package-lock.json`. El flujo usa los permisos de GitHub Pages del propio repositorio.
+- `dist/`, `.astro/` y `node_modules/` permanecen fuera de Git.
 
-## Iterar con Codex
+## Editar con Codex
 
-1. Abre el repositorio en Codex y crea una rama de trabajo con `git switch -c mejora/proyectos`.
-2. Describe el cambio. Por ejemplo, «Ajusta las tecnologías de Find All en los dos idiomas, mantén la distribución alternada y ejecuta las pruebas. Déjame revisar los cambios antes de hacer commit».
-3. Ejecuta `npm run dev` y revisa la vista local en escritorio y móvil.
-4. Usa `npm run check`, `git status` y `git diff`. Incluye tanto el código fuente modificado como las páginas regeneradas de `docs/` en el commit.
-5. Al aprobar el resultado, integra la rama en `main` y haz push. Los cambios publicados proceden de `main/docs`.
-
-## Dónde editar
-
-| Archivo | Contenido |
+| Objetivo | Archivo |
 | --- | --- |
-| `src/perfil.mjs` | Perfil, trayectoria, formación, proyectos, tecnologías y textos en ambos idiomas |
-| `src/build.mjs` y `src/icons.mjs` | Plantillas HTML e iconos |
-| `docs/style.css` | Tipografía, color y disposición adaptable |
-| `docs/app.js` | Menú, idiomas, filtros, diálogos y contacto |
-| `docs/timeline.js` | Apertura al bajar y cierre al subir en Trayectoria |
-| `docs/assets/` | Imágenes, fuentes con licencias y currículums |
-| `test/` | Pruebas de enlaces, traducciones, casos, trayectoria y rutas de Pages |
+| Perfil, experiencia, formación, proyectos y tecnologías | `src/data/perfil.ts` |
+| Portada y enlaces del CV | `src/components/Hero.astro` y `ProfileLinks.astro` |
+| Trayectoria y comportamiento al desplazarse | `src/components/Timeline.astro` y `src/scripts/timeline.js` |
+| Fichas y diálogos | `src/components/Projects.astro`, `Technologies.astro` y `CaseStudy.astro` |
+| Menú, filtros, idioma y contacto | `src/components/Header.astro` y `src/scripts/app.js` |
+| Estructura común | `src/layouts/Portfolio.astro` |
+| Páginas de entrada | `src/pages/index.astro` y `src/pages/en.astro` |
+| Rutas e idiomas | `src/site.ts` y `astro.config.mjs` |
+| Tipografías, colores, diseño y recursos | `public/style.css` y `public/assets/` |
 
-Cada elemento de `projects` comparte su lista `tools` entre la ficha y el diálogo. `tagline` y `chapters` forman el caso. El campo opcional `scope` cambia el rótulo de las tecnologías cuando la lista corresponde a la empresa. Al completar la lista de un proyecto concreto, elimina su `scope`.
+Cada par de textos contiene primero el español y después el inglés. Para actualizar las tecnologías de un proyecto, edita `tools`. Si ya tienes confirmada la lista específica de una ficha con el rótulo de empresa, elimina su campo `scope`. El listado y el diálogo se actualizan juntos.
 
-### CV opcionales
+Una forma de trabajar es crear una rama con `git switch -c mejora/proyectos` y pedirle a Codex que haga un cambio concreto en los dos idiomas. Revisa el resultado con `npm run dev`, comprueba `git diff` y ejecuta `npm run check`. Al integrar los cambios en `main`, GitHub actualizará la presentación.
 
-Los PDF están incluidos. Puedes reemplazarlos con los mismos nombres o regenerarlos desde el perfil con Python 3, Node.js, ReportLab y FontTools.
+### Regenerar los currículums
+
+Los dos PDF ya están en `public/assets/`. Puedes sustituirlos directamente o usar el generador opcional con Python 3 y Node.js 24.
 
 ```sh
 python -m pip install reportlab fonttools
 python src/cv.py
 ```
 
-Verifica visualmente los dos CV antes de publicar cambios en los PDF.
+Revisa ambos PDF antes de confirmar los archivos nuevos. La compilación de Astro conserva los dos PDF existentes.
 
-[Documentación de GitHub Pages sobre la rama y la carpeta de publicación](https://docs.github.com/es/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+[Guía oficial de Astro para GitHub Pages](https://docs.astro.build/en/guides/deploy/github/)

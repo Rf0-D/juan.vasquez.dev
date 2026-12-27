@@ -1,0 +1,10 @@
+---
+import { labels, type Locale, type Project } from '../site';
+interface Props { lang: Locale; project: Project }
+const { lang, project } = Astro.props;
+const title = project.scope?.[lang] ?? labels(lang)('Tecnologías utilizadas','Technologies used');
+---
+<div class="technologies">
+  <span class="tech-label">{title}</span>
+  <ul class="stack" aria-label={title}>{project.tools.map(tool => <li>{tool}</li>)}</ul>
+</div>

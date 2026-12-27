@@ -1,0 +1,27 @@
+---
+import { labels, type Locale, type Project } from '../site';
+import Technologies from './Technologies.astro';
+import Icon from './Icon.astro';
+interface Props { lang: Locale; project: Project }
+const { lang, project } = Astro.props;
+const { id, title, chapters, tagline } = project;
+const t = labels(lang);
+---
+<dialog class="project-case" id={'case-'+id} aria-labelledby={`case-name-${id} case-title-${id}`}>
+  <div class="case-head">
+    <strong id={'case-name-'+id}>{title[lang]}</strong>
+    <form method="dialog">
+      <button class="close" autofocus aria-label={t('Cerrar caso','Close case study')}><Icon name="close" /></button>
+    </form>
+  </div>
+  <article>
+    <h3 id={'case-title-'+id}>{tagline[lang]}</h3>
+    <Technologies project={project} lang={lang} />
+    {chapters.map(chapter => (
+      <Fragment>
+        <h4>{chapter.title[lang]}</h4>
+        <p>{chapter.body[lang]}</p>
+      </Fragment>
+    ))}
+  </article>
+</dialog>

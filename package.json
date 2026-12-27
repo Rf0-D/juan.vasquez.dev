@@ -1,13 +1,24 @@
 {
-  "name": "cold-dev-portfolio",
+  "name": "juan-vasquez-dev",
+  "version": "5.0.0",
   "private": true,
-  "version": "4.1.0",
   "type": "module",
-  "scripts": {
-    "dev": "node src/preview.mjs",
-    "build": "node src/build.mjs",
-    "test": "node --test",
-    "check": "npm run build && npm test"
+  "engines": {
+    "node": ">=24"
   },
-  "engines": { "node": ">=18" }
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test",
+    "check": "astro check && npm run build && npm test"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "cheerio": "1.1.2",
+    "typescript": "5.9.3"
+  }
 }

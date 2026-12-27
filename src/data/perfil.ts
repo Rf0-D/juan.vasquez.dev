@@ -1,5 +1,5 @@
 // Cada par tiene el texto en español primero y en inglés después.
-const par = (es, en) => ({ es, en });
+const par = (es: string, en: string) => ({ es, en });
 
 export const profile = {
   name: 'Juan Vásquez',
@@ -231,5 +231,5 @@ export const skills = [
   {icon:'db', title:par('Backend y datos','Backend and data'), list:par('Python, Django, Django REST Framework, ORM, APIs REST, PostgreSQL y MySQL','Python, Django, Django REST Framework, ORM, REST APIs, PostgreSQL and MySQL')},
   {icon:'terminal', title:par('Herramientas','Tooling'), list:par('Git, GitLab, Docker, GitLab CI/CD y Linux','Git, GitLab, Docker, GitLab CI/CD and Linux')},
   {icon:'users', title:par('Liderazgo y calidad','Leadership and QA'), list:par('Planificación, estimación, revisión de código, documentación, incorporación de desarrolladores y pruebas unitarias y de integración','Planning, estimation, code review, documentation, onboarding, unit and integration testing')}
-];
+] as const;
 export const languages = par('Español nativo · Inglés con lectura técnica intermedia','Native Spanish · Intermediate technical reading in English');

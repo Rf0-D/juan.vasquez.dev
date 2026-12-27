@@ -6,4 +6,4 @@
 *.jpg binary
 
 # Conserva los textos originales de las licencias de las fuentes.
-docs/assets/fonts/*-OFL.txt -text -whitespace
+public/assets/fonts/*-OFL.txt -text -whitespace

@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { asset, labels, type Locale } from '../site';
+import { profile } from '../data/perfil';
+interface Props { lang: Locale; hero?: boolean }
+const { lang, hero = false } = Astro.props;
+const t = labels(lang);
+const links = {
+  linkedin: {href:profile.linkedin, label:'LinkedIn'},
+  download: {href:asset(`Juan-Vasquez-${lang.toUpperCase()}.pdf`), label:t('Descargar CV','Download CV')},
+  mail: {href:'mailto:'+profile.email, label:t('Correo','Email')}
+};
+const order: (keyof typeof links)[] = hero ? ['download','linkedin','mail'] : ['linkedin','download'];
+---
+<div class="actions">
+  {order.map(key => (
+    <a class:list={['btn',{primary:key==='download'}]} href={links[key].href}
+       target={key==='linkedin' ? '_blank' : undefined}
+       rel={key==='linkedin' ? 'noopener noreferrer' : undefined}
+       download={key==='download'}>
+      <Icon name={key} />{links[key].label}
+    </a>
+  ))}
+</div>

@@ -1,0 +1,70 @@
+---
+import { profile, skills, languages } from '../data/perfil';
+import { asset, base, labels, page, sections, type Locale } from '../site';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Timeline from '../components/Timeline.astro';
+import Projects from '../components/Projects.astro';
+import Brand from '../components/Brand.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import Heading from '../components/Heading.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = labels(lang);
+const copy = t('Copiar correo','Copy email');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.name} · {profile.role} | Cold.dev</title>
+    <meta name="description" content={profile.bio[lang]} />
+    <meta name="theme-color" content="#070d1b" />
+    <link rel="icon" type="image/webp" href={asset('magic-code.webp')} />
+    <link rel="canonical" href={new URL(page(lang), Astro.site)} />
+    <link rel="alternate" hreflang="es" href={new URL(page('es'), Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(page('en'), Astro.site)} />
+    <link rel="preload" href={asset('fonts/SpaceGrotesk_700Bold.woff')} as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href={base+'style.css'} />
+    <script>
+      import '../scripts/app.js';
+      import '../scripts/timeline.js';
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">{t('Saltar al contenido','Skip to content')}</a>
+    <Header lang={lang} />
+    <main id="contenido">
+      <Hero lang={lang} />
+      <Timeline lang={lang} />
+      <Projects lang={lang} />
+      <section id="habilidades" class="wrap block">
+        <Heading>{t('Habilidades técnicas', 'Technical skills')}</Heading>
+        <div class="skill-grid">
+          {skills.map(skill => (
+            <article>
+              <h3><Icon name={skill.icon} />{skill.title[lang]}</h3>
+              <p>{skill.list[lang]}</p>
+            </article>
+          ))}
+        </div>
+        <p class="language-note"><Icon name="globe" />{languages[lang]}</p>
+      </section>
+      <section id="contacto" class="wrap block">
+        <Heading>{sections[4][lang]}</Heading>
+        <div class="contact-flex">
+          <div class="email">
+            <a href={'mailto:'+profile.email}>{profile.email}</a>
+            <button class="copy" aria-label={copy} title={copy}><Icon name="copy" /></button>
+            <span class="message" role="status"></span>
+          </div>
+          <ProfileLinks lang={lang} />
+        </div>
+      </section>
+    </main>
+    <footer><div class="wrap"><Brand lang={lang} /><span>© 2026 {profile.fullName}</span><span>{profile.location}</span></div></footer>
+  </body>
+</html>
