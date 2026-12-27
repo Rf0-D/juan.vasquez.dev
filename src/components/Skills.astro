@@ -1,0 +1,30 @@
+---
+import { skills } from "../data/perfil";
+import type { Locale } from "../site";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<table class="skills-table">
+  <tbody>
+    {skills.map((skill) => (
+      <tr>
+        <th scope="row">{skill.title[lang]}</th>
+
+        <td>
+          <ul class="skill-chips">
+            {skill.list[lang]
+              .split(/,\s*|\s+(?:y|and)\s+/)
+              .map((technology) => (
+                <li>{technology.trim()}</li>
+              ))}
+          </ul>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

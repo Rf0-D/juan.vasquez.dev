@@ -1375,3 +1375,68 @@ img.project-media,
 .project-preview:hover {
   border-color: var(--accent);
 }
+
+
+.skills-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.skills-table th {
+  width: 30%;
+  text-align: left;
+  vertical-align: top;
+  padding: 1rem 1.5rem 1rem 0;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.skills-table td {
+  vertical-align: top;
+  padding: 1rem 0;
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skill-chips li {
+  background: #172238;
+  color: #cfdbef;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+
+@media (max-width: 800px) {
+  .skills-table,
+  .skills-table tbody,
+  .skills-table tr,
+  .skills-table th,
+  .skills-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .skills-table tr {
+    padding: 0.85rem 0;
+  }
+
+  .skills-table th {
+    padding: 0 0 0.65rem;
+  }
+
+  .skills-table td {
+    padding: 0;
+  }
+}

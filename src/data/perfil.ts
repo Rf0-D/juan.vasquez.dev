@@ -138,7 +138,7 @@ export const projects = [
     title: par('Riesgos Críticos', 'Riesgos Críticos'),
     topic: par('Minería', 'Mining'),
     demo: {
-      url: 'https://auth.roc.bhp.lifeon.cl/es/login',
+      url: '',
       thumbnail: 'previews/roc.png'
     },
     alt: par('Un camión de extracción recorre una faena minera en los Andes.', 'A haul truck on the terraced slopes of an Andean mine.'),
@@ -180,7 +180,7 @@ export const projects = [
     title: par('Find All', 'Find All'),
     topic: par('Gestión documental', 'Document management'),
     demo: {
-      url: 'https://auth.findall.bhp.lifeon.cl/es/login',
+      url: '',
       thumbnail: 'previews/findAll.png'
     },
     alt: par('Una lupa y carpetas abiertas sobre una mesa de archivo.', 'A magnifying glass and open folders on an archive desk.'),
