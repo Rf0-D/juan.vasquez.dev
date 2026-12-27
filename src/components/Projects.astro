@@ -71,6 +71,7 @@ const t = labels(lang);
           <button
             type="button"
             class="btn read-case"
+            disabled={project.caseDisabled === true}
             aria-controls={"case-" + project.id}
             aria-describedby={"title-" + project.id}
             aria-haspopup="dialog"

@@ -136,6 +136,7 @@ export const projects = [
   {
     id: 'riesgos-criticos', group: 'company', cover: 'riesgos-criticos.webp',
     title: par('Riesgos Críticos', 'Riesgos Críticos'),
+    caseDisabled: true,
     topic: par('Minería', 'Mining'),
     demo: {
       url: '',
@@ -158,6 +159,7 @@ export const projects = [
   },
   {
     id: 'gestion-del-cambio', group: 'company', cover: 'gestion-del-cambio.webp',
+    caseDisabled: true,
     title: par('Gestión del Cambio', 'Gestión del Cambio'),
     topic: par('Equipos de trabajo', 'Teams'),
     alt: par('Un equipo analiza gráficos durante una reunión de trabajo.', 'A team reviewing charts during a meeting.'),
@@ -177,6 +179,7 @@ export const projects = [
   },
   {
     id: 'find-all', group: 'company', cover: 'find-all.webp',
+    caseDisabled: true,
     title: par('Find All', 'Find All'),
     topic: par('Gestión documental', 'Document management'),
     demo: {

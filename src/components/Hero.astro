@@ -1,24 +1,78 @@
 ---
-import { profile } from '../data/perfil';
-import { asset, labels, type Locale } from '../site';
-import ProfileLinks from './ProfileLinks.astro';
-import Icon from './Icon.astro';
-interface Props { lang: Locale }
+import { profile } from "../data/perfil";
+import { asset, labels, type Locale } from "../site";
+import ProfileLinks from "./ProfileLinks.astro";
+import Icon from "./Icon.astro";
+interface Props {
+  lang: Locale;
+}
 const { lang } = Astro.props;
 const t = labels(lang);
+const bioParts = profile.bio[lang].split(/(SafetyCo)/g);
 ---
+
 <section id="inicio" class="hero">
   <div class="wrap lead">
     <div class="intro">
-      <p class="location"><Icon name="pin" />{profile.location}</p>
-      <h1>{profile.name}<span aria-hidden="true" class="cursor"></span></h1>
-      <p class="role" lang="en">{profile.role}</p>
-      <p class="bio">{profile.bio[lang]}</p>
+      <p class="location">
+        <Icon name="pin" />
+        {profile.location}
+      </p>
+      <h1>
+        {profile.name}
+        <span aria-hidden="true" class="cursor"></span>
+      </h1>
+      <p class="role" lang="en">
+        {profile.role}
+      </p>
+      <p class="bio">
+        {bioParts.map((part) =>
+          part === "SafetyCo" ? (
+            <a
+              class="company-link"
+              href="https://safetyco.cl/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              SafetyCo
+              <span class="company-tooltip" aria-hidden="true">
+                <img
+                  src={asset("previews/safetyco.png")}
+                  alt=""
+                  loading="lazy"
+                />
+
+                <span class="company-tooltip-content">
+                  <strong>SafetyCo</strong>
+                  <span class="company-tooltip-description">
+                    {t(
+                      "Soluciones integrales de gestión de riesgos para minería e industria. Consultoría, capacitación y tecnología para proteger tu operación.",
+                      "Comprehensive risk management solutions for mining and industry. Consulting, training and technology to protect your operations.",
+                    )}
+                  </span>
+
+                  <span class="company-tooltip-url">safetyco.cl</span>
+                </span>
+              </span>
+            </a>
+          ) : (
+            part
+          ),
+        )}
+      </p>
       <ProfileLinks lang={lang} hero />
     </div>
     <div class="hero-art">
-      <img src={asset('avatar.webp')} fetchpriority="high" width="1254" height="1254"
-        alt={t('Avatar de Juan, un gato con capucha de dragón y auriculares programando en su portátil', 'Juan’s avatar, a cat in a dragon hoodie and headphones coding on a laptop')} />
+      <img
+        src={asset("avatar.webp")}
+        fetchpriority="high"
+        width="1254"
+        height="1254"
+        alt={t(
+          "Avatar de Juan, un gato con capucha de dragón y auriculares programando en su portátil",
+          "Juan’s avatar, a cat in a dragon hoodie and headphones coding on a laptop",
+        )}
+      />
     </div>
   </div>
 </section>
